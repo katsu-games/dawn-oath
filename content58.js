@@ -1,0 +1,208 @@
+// 第5〜8章。既存のデータ定義を変更せず独立した章データとして追加。
+Object.assign(DB.heroes,{
+ lucia:{name:"ルシア",job:"王槍衛士",row:"前衛",hp:184,mp:46,atk:39,def:18,mag:12,spd:14,art:27,joinLevel:19,skills:["royalspear","rally","spearwall"],branches:[["紅槍騎士","紅蓮貫槍",20,4,2,{kind:"hit",power:3.05,cost:12,element:"火"}],["盾槍将","王盾の陣",8,18,0,{kind:"barrier",power:1,cost:10}],["白翼契士","白翼の一閃",12,6,12,{kind:"all",power:2.15,cost:13,element:"光"}]],learn:{23:["royalburst"]},summons:{falconPact:"royalfalcon"}},
+ noah:{name:"ノア",job:"潮詠師",row:"後衛",hp:123,mp:80,atk:14,def:11,mag:42,spd:15,art:28,joinLevel:23,skills:["tidalstrike","tideheal","tideclear"],branches:[["海鳴導師","海鳴りの奔流",1,6,22,{kind:"allmagic",power:2.65,cost:15,element:"水"}],["深海祷師","潮の再生",0,11,18,{kind:"heal",power:4.0,cost:14}],["龍潮契士","蒼龍の息吹",5,9,18,{kind:"magic",power:3.4,cost:13,element:"水"}]],learn:{27:["deepwave"]},summons:{serpentPact:"tidalserpent"},autoHeal:true,autoCleanse:"tideclear"},
+ iris:{name:"イリス",job:"星典師",row:"後衛",hp:121,mp:90,atk:11,def:12,mag:47,spd:14,art:36,joinLevel:27,skills:["runeice","runeheal","runeward"],branches:[["氷典賢者","永晶の詩",0,8,24,{kind:"allmagic",power:2.85,cost:17,element:"氷",status:"slow"}],["星記導師","星詩の祝福",0,14,20,{kind:"heal",power:4.2,cost:15}],["銀梟契士","銀梟の裁定",3,10,22,{kind:"magic",power:3.5,cost:14,element:"光"}]],learn:{31:["glacierseal"]},summons:{owlPact:"crystalowl"},autoHeal:true},
+ vel:{name:"ヴェル",job:"影誓士",row:"前衛",hp:205,mp:57,atk:45,def:18,mag:24,spd:17,art:37,joinLevel:31,skills:["shadowcut","riftstrike","shadowguard"],branches:[["宵闇剣士","宵闇断罪",23,3,4,{kind:"hit",power:3.35,cost:14,element:"闇"}],["境界騎士","境界護陣",10,20,2,{kind:"barrier",power:1,cost:11}],["影龍契士","影龍裂界",15,7,20,{kind:"allmagic",power:2.85,cost:17,element:"闇"}]],learn:{35:["twilightedge"]},summons:{dragonPact:"twilightdragon"}}
+});
+Object.assign(DB.skills,{
+ royalspear:{name:"王槍の突き",kind:"hit",power:2.1,cost:6},rally:{name:"紅旗の一撃",kind:"all",power:1.7,cost:9,element:"火"},spearwall:{name:"槍盾の構え",kind:"cover",power:1,cost:4},royalburst:{name:"王槍連衝",kind:"hit",power:2.65,cost:11,element:"光"},
+});
+Object.assign(DB.skills,{
+ tidalstrike:{name:"潮詠弾",kind:"magic",power:2.3,cost:7,element:"水"},tideheal:{name:"潮の癒し",kind:"heal",power:2.8,cost:9},tideclear:{name:"海の清め",kind:"cleanse",power:1,cost:6},deepwave:{name:"深海の波",kind:"allmagic",power:2.25,cost:13,element:"水"},
+ runeice:{name:"氷典の針",kind:"magic",power:2.4,cost:7,element:"氷"},runeheal:{name:"星典の癒し",kind:"heal",power:3.0,cost:10},runeward:{name:"星図結界",kind:"barrier",power:1,cost:12},glacierseal:{name:"氷河封陣",kind:"allmagic",power:2.5,cost:15,element:"氷",status:"slow"},
+ shadowcut:{name:"影切り",kind:"hit",power:2.25,cost:7,element:"闇"},riftstrike:{name:"裂界撃",kind:"all",power:1.95,cost:11,element:"闇"},shadowguard:{name:"影の守り",kind:"cover",power:1,cost:4},twilightedge:{name:"黄昏の刃",kind:"hit",power:2.8,cost:12,element:"闇"},
+ royalfalcon:{name:"白翼の天隼",kind:"summon",power:3.1,cost:24,element:"光",summonArt:29},
+ tidalserpent:{name:"蒼潮の海龍",kind:"summon",power:3.3,cost:25,element:"水",summonArt:31},
+ crystalowl:{name:"銀晶の星梟",kind:"summon",power:3.5,cost:27,element:"氷",summonArt:38},
+ twilightdragon:{name:"黄昏の影龍",kind:"summon",power:3.7,cost:29,element:"闇",summonArt:39}
+});
+Object.assign(DB.enemies,{
+ palaceguard:{name:"白鎧の傀儡",hp:2550,atk:91,def:33,spd:24,art:33,xp:230,gold:150,weak:"雷"},
+ thornbeast:{name:"枯庭の魔獣",hp:2450,atk:96,def:28,spd:27,art:34,xp:225,gold:145,weak:"火",status:"poison"},
+ regentwarden:{name:"黒冠の将",hp:10500,atk:151,def:38,spd:23,art:30,xp:1350,gold:950,weak:"光",phaseWeak:"雷",boss:true,status:"slow",chargeName:"王冠の裁き",chargeEvery:3,chargePower:1.9},
+ reefcrab:{name:"潮殻獣",hp:3380,atk:118,def:39,spd:24,art:35,xp:300,gold:190,weak:"雷"},
+ reefguard:{name:"沈没の鎧兵",hp:3200,atk:109,def:35,spd:29,art:33,xp:290,gold:185,weak:"水",status:"slow"},
+ beaconwarden:{name:"深潮の灯守",hp:13900,atk:183,def:45,spd:26,art:32,xp:1700,gold:1250,weak:"雷",phaseWeak:"氷",boss:true,status:"slow",chargeName:"深海奔流",chargeEvery:3,chargePower:1.9},
+ iceknight:{name:"氷書の衛兵",hp:4350,atk:146,def:48,spd:32,art:42,xp:360,gold:230,weak:"火"},
+ voidorb:{name:"虚空の眼",hp:3780,atk:152,def:40,spd:34,art:44,xp:350,gold:220,weak:"光",status:"slow"},
+ archivewarden:{name:"零雪の書庫守",hp:17500,atk:216,def:52,spd:30,art:40,xp:2200,gold:1550,weak:"火",phaseWeak:"光",boss:true,status:"slow",chargeName:"零雪封界",chargeEvery:3,chargePower:1.95},
+ voidbeast:{name:"虚晶の獣",hp:5300,atk:178,def:54,spd:36,art:43,xp:445,gold:280,weak:"光",status:"poison"},
+ voidorb2:{name:"深淵の眼",hp:4750,atk:182,def:47,spd:38,art:44,xp:430,gold:270,weak:"闇",status:"slow"},
+ gatewarden:{name:"境界の執行者",hp:22600,atk:252,def:61,spd:34,art:41,xp:2800,gold:2000,weak:"光",phaseWeak:"闇",boss:true,status:"poison",chargeName:"虚空崩界",chargeEvery:3,chargePower:2.0}
+});
+// Each chapter adds a new tier rather than modifying the old equipment.
+const LATER_GEAR=[
+ [5,"crown","王冠",["王冠の武具","王紋の鎧","王印の護符"],820,47,42,32,15,13],
+ [6,"tide","蒼潮",["蒼潮の武具","潮晶の鎧","海灯の護符"],1050,62,55,40,21,17],
+ [7,"glacier","銀晶",["銀晶の武具","氷典の鎧","星典の護符"],1320,78,70,51,27,22],
+ [8,"rift","境界",["境界の武具","宵闇の鎧","境界の護符"],1650,96,86,63,34,28]
+];
+for(const [chapter,k,prefix,names,price,atk,mag,def,adef,amag] of LATER_GEAR){
+ DB.items[k+"blade"]={name:names[0],price,slot:"weapon",atk,mag,chapter,desc:"攻撃+"+atk+" 魔力+"+mag};
+ DB.items[k+"coat"]={name:names[1],price:Math.floor(price*.8),slot:"armor",def,chapter,desc:"防御+"+def};
+ DB.items[k+"charm"]={name:names[2],price:Math.floor(price*.65),slot:"accessory",def:adef,mag:amag,chapter,desc:"防御+"+adef+" 魔力+"+amag};
+}
+// Hub, field and dungeon remain distinct maps and ordinary encounters.
+Object.assign(DB.zones,{
+ capital:{name:"王都アルヴェル",art:15,desc:"帰還した王都には、評議会の紋章が掲げられていた。",nodes:[["王槍衛士の詰所","event","luciaJoin"],["民衆の広場","event","capitalVoices"],["道具・武具店","shop"],["宿屋","inn"],["枯庭へ","travel","deadgarden"],["日輪の聖堂へ","travel","suntemple"]]},
+ deadgarden:{name:"王城の枯庭",art:16,desc:"かつて王が民と語らった庭。白い鎧の傀儡が見回っている。",nodes:[["庭の魔物","fight","deadgarden"],["白翼の祠","event","falconPact"],["隠された宝箱","chest","gardenChest"],["王都へ","travel","capital"],["黒冠の宮殿へ","travel","blackpalace"]]},
+ blackpalace:{name:"黒冠の宮殿",art:17,desc:"王の声が消えた玉座の間。地下の牢へ続く扉が封じられている。",nodes:[["宮殿の敵","fight","blackpalace"],["王の書状","event","crownArchive"],["玉座の間","event","crownBoss"],["枯庭へ","travel","deadgarden"],["蒼港へ","travel","blueport"]]},
+ blueport:{name:"蒼港リヴァ",art:18,desc:"海の道が開く交易港。潮の流れが一日ごとに変わっている。",nodes:[["潮詠師の波止場","event","noahJoin"],["船頭の話","event","harborVoices"],["道具・武具店","shop"],["宿屋","inn"],["潮鳴海岸へ","travel","tidalcoast"],["黒冠の宮殿へ","travel","blackpalace"]]},
+ tidalcoast:{name:"潮鳴海岸",art:19,desc:"引き潮で現れる古い石道。海の精霊の声が響く。",nodes:[["海岸の魔物","fight","tidalcoast"],["海龍の祠","event","serpentPact"],["海辺の宝箱","chest","coastChest"],["蒼港へ","travel","blueport"],["蒼灯の塔へ","travel","bluelight"]]},
+ bluelight:{name:"蒼灯の塔",art:20,desc:"光を失った灯台。海と北の境界へ続く古い道を示していた。",nodes:[["塔の魔物","fight","bluelight"],["潮の航路図","event","beaconArchive"],["潮門の仕掛け","event","tideTrial"],["灯台の祭壇","event","beaconBoss"],["潮鳴海岸へ","travel","tidalcoast"],["白雪の学都へ","travel","snowtown"]]},
+ snowtown:{name:"白雪の学都",art:21,desc:"雪と静寂に守られた北の学問都市。古い文字を知る人々が暮らす。",nodes:[["星典館","event","irisJoin"],["学都の広場","event","scholarVoices"],["道具・武具店","shop"],["宿屋","inn"],["霜森の道へ","travel","frostwood"],["蒼灯の塔へ","travel","bluelight"]]},
+ frostwood:{name:"霜森の道",art:22,desc:"凍りついた木々に、時代の違う記録が刻まれている。",nodes:[["霜森の魔物","fight","frostwood"],["星梟の祠","event","owlPact"],["雪原の宝箱","chest","frostChest"],["学都へ","travel","snowtown"],["零雪の大書庫へ","travel","icearchive"]]},
+ icearchive:{name:"零雪の大書庫",art:23,desc:"歴代の契約者が真実を残した地下書庫。時の流れが歪んでいる。",nodes:[["書庫の魔物","fight","icearchive"],["最初の誓約書","event","iceArchive"],["星図の扉","event","starTrial"],["零雪の祭壇","event","archiveBoss"],["霜森へ","travel","frostwood"],["黄昏の陣地へ","travel","duskcamp"]]},
+ duskcamp:{name:"黄昏の陣地",art:24,desc:"空と大地の境界が近い最後の宿営地。王国軍と反乱兵が同じ火を囲む。",nodes:[["影誓士の野営","event","velJoin"],["誓いの集会","event","duskVoices"],["道具・武具店","shop"],["宿屋","inn"],["虚晶原へ","travel","voidmoor"],["零雪の大書庫へ","travel","icearchive"]]},
+ voidmoor:{name:"虚晶原",art:25,desc:"大地を割る黒い結晶。その先には空へ開く古い門がある。",nodes:[["虚晶の魔物","fight","voidmoor"],["影龍の祠","event","dragonPact"],["古戦場の宝箱","chest","voidChest"],["陣地へ","travel","duskcamp"],["境界の巨門へ","travel","riftgate"]]},
+ riftgate:{name:"境界の巨門",art:26,desc:"世界の境界をつなぐ古代の門。奥から、夜明けを知らぬ声が聞こえる。",nodes:[["巨門の魔物","fight","riftgate"],["欠けた誓い","event","riftArchive"],["四契の継承","event","riftTrial"],["境界の祭壇","event","riftBoss"],["虚晶原へ","travel","voidmoor"]]}
+});
+DB.zones.suntemple.nodes.push(["王都へ","travel","capital"]);
+Object.assign(DB.encounters,{
+ deadgarden:[["palaceguard","thornbeast"],["palaceguard","palaceguard","thornbeast"],["thornbeast","thornbeast"]],
+ blackpalace:[["palaceguard","palaceguard"],["palaceguard","thornbeast","palaceguard"]],
+ crownboss:[["regentwarden"]],
+ tidalcoast:[["reefcrab","reefguard"],["reefcrab","reefcrab","reefguard"]],bluelight:[["reefguard","reefguard"],["reefcrab","reefguard","reefcrab"]],beaconboss:[["beaconwarden"]],
+ frostwood:[["iceknight","voidorb"],["iceknight","iceknight","voidorb"]],icearchive:[["voidorb","voidorb"],["iceknight","voidorb","iceknight"]],archiveboss:[["archivewarden"]],
+ voidmoor:[["voidbeast","voidorb2"],["voidbeast","voidbeast","voidorb2"]],riftgate:[["voidorb2","voidorb2"],["voidbeast","voidorb2","voidbeast"]],riftboss:[["gatewarden"]]
+});
+Object.assign(DB.events,{
+ luciaJoin:[
+ ["ルシア","通行証を……あれは、アレン殿？ お戻りになったのですね。私は近衛のルシア。王を守る任を預かっていました。"],
+ ["ガルド","王城が評議会の兵に占拠されたという話は本当なのか。"],
+ ["ルシア","陛下が計画の停止を命じた夜、評議会は王を地下へ連れて行きました。忠義を誓った兵すら、次々と姿を消したのです。"],
+ ["アレン","我々は陛下に真実を聞きに来た。力を貸してくれ。"],
+ ["ルシア","はい。王のためだけではなく、城の外で震えている人々のために。この槍をお預けします。"]],
+ capitalVoices:[
+ ["露店の老人","町の者には、王が裏切ったとだけ聞かされた。だが、鐘の音が戻った日は、その話が嘘かもしれないと思った。"],
+ ["リゼ","契約はまだすべて失われていません。私たちにできることがあります。"],
+ ["母親","宮殿へ続く道を近衛の者が隠してくれたわ。枯庭の奥、白翼の祠が目印よ。"],
+ ["ガルド","……陛下を取り戻すだけでは足りない。国がどんな間違いを犯したか、この町にも語らなければ。"]],
+ falconPact:[
+ ["白翼の天隼","王冠は重い。戴く者の名を守る翼か、それとも、名もなき人の暮らしを守る翼か。"],
+ ["ルシア","私は前者だけを選んでいた。だから、守れなかった。これからは後者を守る。"],
+ ["白翼の天隼","ならば、我が翼が道となろう。冠の上にいる者にも、地面を歩く者にも、同じ空がある。"]],
+ crownArchive:[
+ ["王の書状","我が名において命を奪うことを禁ず。四つの契約を民から切り離してはならない。"],
+ ["ミラ","……陛下の書状だ。評議会は命令を無視した。でも、ここに新しい署名がある。『境界院』。"],
+ ["ディオン","装置の設計も、王国の古い記録ではない。北の書庫から持ち込まれた技術らしい。"],
+ ["アレン","計画を止める方法と、評議会が怖れた災いの正体。両方を見つける必要がある。"]],
+ crownBoss:[
+ ["黒冠の将","王は後退を選んだ。国土の外から迫る闇に、祈りも正義も答えを持たぬ。"],
+ ["ルシア","あなたが守っているのは、民を人質に取った計画です。"],
+ ["黒冠の将","民が明日を迎えるためなら、今日を捨てる者がいてもよい。"],
+ ["アレン","それを決める権利は、誰にもない。道を開け。"]],
+ ending5:[
+ ["黒冠の将","……我らは恐れに目を奪われた。民を守るための剣で、民を追い詰めたのだな。"],
+ ["ルシア","生きて、あなたが見たことを語ってください。それが償いの始まりです。"],
+ ["国王ヴァレイン","アレン。お前たちが戻ってくれたのか。……我は間違えた。評議会に調査を任せ、危険を見誤った。"],
+ ["アレン","陛下。なぜ、境界の計画が必要なのですか。"],
+ ["国王ヴァレイン","北の境界に亀裂が見つかった。古い文献にあった災いだ。だが契約の力を奪わずに封じる方法もあると聞く。評議会の報告書には、オルディスという署名があった。"],
+ ["ミラ","その答えを知る者は？"],
+ ["国王ヴァレイン","蒼港に、境界を調べていた航海士がいる。古い灯台の航路図を探してくれ。"],
+ ["アレン","今度は誰かに判断を任せない。私たちが見つけた真実を、必ず持ち帰ります。"]],
+ noahJoin:[
+ ["ノア","見慣れない船旅の客だな。だが、今日はどの船も出せない。海の流れが逆向きになった。"],
+ ["セナ","水が契約に呼び戻されている……いえ、どこかへ吸い込まれている。"],
+ ["ノア","先代の航海士が残した話だ。海の灯台が止まれば、北へ向かう流れも壊れる。"],
+ ["アレン","私たちはその灯台の航路図を探している。"],
+ ["ノア","なら俺も行く。海の変化を読める者が一人は必要だろ。帰ってくる場所を守りたいんだ。"]],
+ harborVoices:[
+ ["船頭","子どもの頃、蒼灯の塔は昼も夜も灯っていた。あの明かりは船だけでなく、海の境目も示していたらしい。"],
+ ["ノア","古い塔の扉は潮の順番で開く。海岸の祠なら、何か知っているはずだ。"],
+ ["セナ","海は人のためだけに流れているわけじゃない。海龍の声を聞こう。"]],
+ serpentPact:[
+ ["蒼潮の海龍","流れを変える者よ。水は沈むものを拒まず、すべてを包む。なぜ流れを守りたい。"],
+ ["ノア","待っている人がいる。船が帰ってこられる海を、次の世代にも渡したい。"],
+ ["蒼潮の海龍","それなら、深い海の息吹を貸そう。覚えておけ。潮は奪うためではなく、運ぶためにある。"]],
+ beaconArchive:[
+ ["セナ","航路図が残っている。北へ向かう道は、海の底を通る境界の光を頼りにしていた。"],
+ ["ノア","扉を開く順序は、『満ち潮、静水、引き潮』。昔の航海士が残した合図だ。"],
+ ["ミラ","古い灯台を再起動するには、潮門の仕掛けを正しい順番で動かそう。"]],
+ beaconBoss:[
+ ["深潮の灯守","北への航路を閉鎖。境界に異常を検知した。通行を認めず。"],
+ ["ノア","灯台そのものが航路を閉ざしている。暴走した核を止めれば灯りが戻るぞ。"],
+ ["アレン","海の契約を壊さずに、扉を開く。灯守よ、私たちの意思を見てくれ。"]],
+ ending6:[
+ ["蒼潮の海龍","流れはふたたび北へ向かう。だが光の先にある亀裂は、海の力だけでは癒えぬ。"],
+ ["ノア","航路図には白雪の学都が記されている。そこに境界の最初の記録があるそうだ。"],
+ ["アレン","急ごう。災いを止める方法が、まだ残されている。"],
+ ["セナ","海が戻った。帰りの道も、きっと守ってくれる。"]],
+ irisJoin:[
+ ["イリス","境界の記録を求める方ね。私は星典館のイリス。書庫の管理人だった者です。"],
+ ["ミラ","評議会はここにある技術を使ったようです。彼らはどんな記録を読んだのですか。"],
+ ["イリス","最初の契約は四つだけではなかった。『四つを守る者の誓い』が必要だった。評議会は、その部分を削り取ったの。"],
+ ["アレン","私たちが探しているのは、その答えかもしれない。"],
+ ["イリス","一緒に行きましょう。記録が眠っているのなら、読み解くのは私の役目です。"]],
+ scholarVoices:[
+ ["学者","古い書庫の扉は、星の位置ではなく言葉で開く。迷った旅人に残す言葉だ。"],
+ ["イリス","記憶を奪うのではなく、受け継ぐこと。古い契約はそれを大切にしていた。"],
+ ["リゼ","誰かが残してくれた真実を、私たちが守る番なのですね。"]],
+ owlPact:[
+ ["銀晶の星梟","記録は凍らぬ。人が読み、語り、渡す限り、記憶は生き続ける。"],
+ ["イリス","私は書庫を守るだけで満足していた。真実は、誰かに届かなければ意味がない。"],
+ ["銀晶の星梟","ならば、我が目で凍った時を見通そう。真実を覆う雪を払い、言葉を次の者へ。"]],
+ iceArchive:[
+ ["イリス","『四つの土地の契約は、互いに違うからこそ境界を保つ。奪わず、重ねず、結び直せ』。"],
+ ["ミラ","鐘、水、風、光。それぞれの守護霊と結んだ誓いが、境界を強くするのね。"],
+ ["ガルド","評議会は力を集めたせいで、むしろ亀裂を広げていたのか。"],
+ ["イリス","星図の扉には、契約を次の世代へ渡すための言葉が刻まれている。鍵は『受け継ぐ』。"]],
+ archiveBoss:[
+ ["零雪の書庫守","記憶を求めるものよ。力を独占する者には、真実を渡さぬ。"],
+ ["イリス","記録を開いてください。私たちは持ち帰るだけでなく、すべての土地へ伝えます。"],
+ ["アレン","守護者よ。私たちの誓いを見届けてくれ。"]],
+ ending7:[
+ ["イリス","すべての記録が揃った。境界の亀裂を直すには、四つの契約を守りながら、境界の門で新しい誓いを結ぶの。"],
+ ["ミラ","それは一人の力ではできない。各地の力を結び合わせる必要がある。"],
+ ["アレン","四つの契約の守護者と、仲間たち。ここまでの旅は、そのためにあった。"],
+ ["リゼ","黄昏の陣地に、境界院から離反した戦士がいるそうよ。彼に会いましょう。"]],
+ velJoin:[
+ ["ヴェル","ここまで来たか。境界院で剣を振るっていたヴェルだ。あいつらのやり方を見て、剣を置いた。"],
+ ["ルシア","境界院の狙いを知っているのですか。"],
+ ["ヴェル","彼らは門の向こう側にある闇を恐れた。だが長く契約の力を吸い上げた結果、門そのものが暴走した。"],
+ ["アレン","私たちは門を閉ざす方法を探してきた。もう誰も犠牲にしない。"],
+ ["ヴェル","その言葉を試させてくれ。俺は最後まで、お前たちと歩く。"]],
+ duskVoices:[
+ ["元王国兵","仲間と戦う理由なんて、もうない。門が開けば、敵も味方も同じように傷つくんだ。"],
+ ["避難した旅人","各地から食料と手紙が届いています。みんな、夜明けを待っています。"],
+ ["ガルド","王国の誓いは王冠だけのものではない。ここにいる一人ひとりが、国を守ってきた。"],
+ ["アレン","すべての土地をつなぐ。その誓いを、境界の門へ届けよう。"]],
+ dragonPact:[
+ ["黄昏の影龍","光のない場所にも命はある。闇を敵と決めた者は、自らの影を知らぬ。"],
+ ["ヴェル","俺は闇を恐れて剣を振るった。でも、守りたい者のそばにはいつも影があった。"],
+ ["黄昏の影龍","ならば我が翼を貸そう。夜があるから、夜明けがある。"]],
+ riftArchive:[
+ ["ミラ","門の記録だ。四つの契約を『奪う』と門は裂ける。『結ぶ』と門は応える。"],
+ ["イリス","鐘、水、風、光。そして、人の誓い。すべてを結び直す。"],
+ ["ヴェル","執行者は、切り取られた古い命令に従っている。門の祭壇で契約を結び直せば、命令を解除できるはずだ。"]],
+ riftBoss:[
+ ["境界の執行者","契約の断絶を確認。境界の防衛を開始する。接近するすべての者を排除。"],
+ ["アレン","断絶を終わらせる。鐘の声、水の流れ、風の道、光の命。四つを守る誓いを、ここに結ぶ。"],
+ ["リゼ","誰も犠牲にしないために。みんな、力を合わせて。"],
+ ["ヴェル","門の中心が開く。そこを狙え。"]],
+ ending8:[
+ ["境界の執行者","新たな誓約を確認。防衛命令を……解除……。"],
+ ["イリス","亀裂が閉じ始めた。門は私たちの誓いに応えている。"],
+ ["ミラ","待って。門の奥に、まだ別の光がある。四つの契約とは違う、誰かの声のような……。"],
+ ["ヴェル","境界院の本部へ続く道だ。彼らが災いを恐れた本当の理由は、その先にある。"],
+ ["アレン","この旅で出会った人たちの暮らしを守る。その誓いは変わらない。最後の真実へ進もう。"],
+ ["リゼ","今度こそ、誰もが夜明けを迎えられるように。"]]
+});
+// Optional narrative trials after the archive; correct choices are provided by preceding dialogue.
+DB.trials={
+ tideTrial:{name:"潮門の仕掛け",prompt:"古い合図を思い出そう。どの順番で潮門を動かす？",options:["満ち潮 → 静水 → 引き潮","静水 → 引き潮 → 満ち潮","引き潮 → 満ち潮 → 静水"],answer:0,success:"潮門が音を立てて開いた。"},
+ starTrial:{name:"星図の扉",prompt:"古い契約で記憶を次の世代へ渡すための言葉は？",options:["独占する","受け継ぐ","忘れ去る"],answer:1,success:"星図が淡く光り、扉が開いた。"},
+ riftTrial:{name:"四契の継承",prompt:"境界の亀裂を直すために、四つの契約をどうする？",options:["一つの力に奪い取る","すべての力を封じる","それぞれを守り、結び直す"],answer:2,success:"四つの契約が響き合う。祭壇への道が開いた。"}
+};
+Object.assign(DB.events,{tideTrial:[["潮門","潮の合図を求める。"]],starTrial:[["星図の扉","記憶を次の者へ渡せ。"]],riftTrial:[["四契の祭壇","四つの契約を結べ。"]]});
+const newChapterRows=[
+ [5,"第5章　評議会の影","ending4Seen","capital","deadgarden","blackpalace","crownBoss","crownboss","黒冠の将撃破！","luciaJoin","lucia","capitalVoices","falconPact","royalfalcon","crownArchive",null,"蒼港リヴァへ向かおう。"],
+ [6,"第6章　海鳴りの灯","ending5Seen","blueport","tidalcoast","bluelight","beaconBoss","beaconboss","深潮の灯守撃破！","noahJoin","noah","harborVoices","serpentPact","tidalserpent","beaconArchive","tideTrial","白雪の学都へ向かおう。"],
+ [7,"第7章　氷の書庫","ending6Seen","snowtown","frostwood","icearchive","archiveBoss","archiveboss","零雪の書庫守撃破！","irisJoin","iris","scholarVoices","owlPact","crystalowl","iceArchive","starTrial","黄昏の陣地へ向かおう。"],
+ [8,"第8章　境界の扉","ending7Seen","duskcamp","voidmoor","riftgate","riftBoss","riftboss","境界の執行者撃破！","velJoin","vel","duskVoices","dragonPact","twilightdragon","riftArchive","riftTrial","境界院の本部へ（第9章は今後追加）。"]
+];
+for(const [n,title,unlock,hub,field,dungeon,bossEvent,bossBattle,bossTitle,join,id,hubEvent,pact,pactSkill,archive,trial,next] of newChapterRows){
+ DB.laterChapters.push({n,title,unlock,complete:"chapter"+n+"Complete",ending:"ending"+n,endingSeen:"ending"+n+"Seen",entry:hub,hub,field,dungeon,bossEvent,bossBattle,bossTitle,joins:{[join]:id},hubEvent,fieldWins:field+"Wins",dungeonWins:dungeon+"Wins",fieldNeed:2,dungeonNeed:2,pact,pactSkill,archive,trial,next});
+}
+DB.laterChapters.find(c=>c.n===4).next="王都アルヴェルへ向かおう。";

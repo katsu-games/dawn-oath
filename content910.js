@@ -1,0 +1,148 @@
+// Chapter 9 and final chapter: all narrative, progression and combat data.
+DB.heroes.aria={name:"アリア",job:"暁紡士",row:"後衛",hp:175,mp:105,atk:28,def:18,mag:55,spd:19,art:45,joinLevel:39,skills:["dawnray","dawnbond","dawncleanse"],branches:[
+ ["黎明賢者","黎明の光条",2,8,30,{kind:"magic",power:3.85,cost:17,element:"光"}],
+ ["誓祈導師","永遠の祈り",0,19,24,{kind:"heal",power:4.6,cost:17}],
+ ["星凰契士","暁凰の祝福",8,12,22,{kind:"allmagic",power:3.15,cost:18,element:"火"}]
+],learn:{43:["starbolt"],48:["dawnjudgment"]},summons:{phoenixPact:"dawnphoenix",dawnPact:"dawnstag"},autoHeal:true,autoCleanse:"dawncleanse"};
+Object.assign(DB.skills,{
+ dawnray:{name:"暁光の杖",kind:"magic",power:2.8,cost:9,element:"光"},
+ dawnbond:{name:"誓いの癒光",kind:"heal",power:3.5,cost:12},
+ dawncleanse:{name:"黎明の清め",kind:"cleanse",power:1,cost:7},
+ starbolt:{name:"星雷の矢",kind:"magic",power:3.3,cost:12,element:"雷"},
+ dawnjudgment:{name:"暁天の裁き",kind:"allmagic",power:3.05,cost:17,element:"光"},
+ dawnphoenix:{name:"暁星の不死鳥",kind:"summon",power:3.9,cost:31,element:"火",summonArt:46},
+ dawnstag:{name:"黎明の星鹿",kind:"summon",power:4.2,cost:34,element:"光",summonArt:53}
+});
+Object.assign(DB.enemies,{
+ skyguard:{name:"天輪の機兵",hp:6250,atk:202,def:65,spd:41,art:48,xp:540,gold:340,weak:"雷"},
+ basaltlion:{name:"黒曜の獅子",hp:6750,atk:211,def:61,spd:39,art:49,xp:560,gold:350,weak:"氷",status:"slow"},
+ chancellor:{name:"境界院長オルディス",hp:28000,atk:284,def:72,spd:40,art:47,xp:3400,gold:2500,weak:"雷",phaseWeak:"光",boss:true,status:"slow",chargeName:"天輪断絶",chargeEvery:3,chargePower:2.0},
+ astralshard:{name:"星骸の核",hp:8130,atk:238,def:78,spd:44,art:51,xp:670,gold:435,weak:"光",status:"poison"},
+ heavenward:{name:"暁門の機神",hp:8780,atk:246,def:82,spd:42,art:52,xp:700,gold:450,weak:"火"},
+ dawnsovereign:{name:"閉界の竜皇アウロン",hp:40500,atk:306,def:83,spd:44,art:50,xp:5200,gold:4000,weak:"光",boss:true,status:"slow",chargeName:"永夜の息吹",chargeEvery:3,chargePower:2.0,
+ phases:[{at:.67,weak:"雷",title:"第二形態・星輪解放",chargeName:"星輪崩壊",atk:320,chargePower:2.05,status:"poison"},{at:.33,weak:"光",title:"最終形態・夜明けの門",chargeName:"終天の光",atk:335,chargePower:2.1,status:"slow"}]}
+});
+for(const [n,k,names,price,atk,mag,def,adef,amag] of [
+ [9,"astral",["天輪の武具","星銀の鎧","天輪の護符"],2050,115,104,78,43,35],
+ [10,"dawn",["黎明の武具","暁天の鎧","誓約の護符"],2550,138,126,96,53,43]
+]){
+ DB.items[k+"blade"]={name:names[0],price,slot:"weapon",atk,mag,chapter:n,desc:"攻撃+"+atk+" 魔力+"+mag};
+ DB.items[k+"coat"]={name:names[1],price:Math.floor(price*.8),slot:"armor",def,chapter:n,desc:"防御+"+def};
+ DB.items[k+"charm"]={name:names[2],price:Math.floor(price*.65),slot:"accessory",def:adef,mag:amag,chapter:n,desc:"防御+"+adef+" 魔力+"+amag};
+}
+Object.assign(DB.zones,{
+ skyhaven:{name:"天穹の聖域",art:27,desc:"雲の上に残された境界院の避難所。ここにも、明日を待つ人々がいた。",nodes:[["古い鐘の前","event","ariaJoin"],["避難所の記録","event","havenVoices"],["道具・武具店","shop"],["宿屋","inn"],["天輪回廊へ","travel","skybridge"],["境界の巨門へ","travel","riftgate"]]},
+ skybridge:{name:"天輪回廊",art:28,desc:"雲海を渡る白い橋。失われた星の力が石を浮かせている。",nodes:[["回廊の魔物","fight","skybridge"],["不死鳥の祠","event","phoenixPact"],["天輪の宝箱","chest","skyChest"],["聖域へ","travel","skyhaven"],["黒天の聖院へ","travel","skycourt"]]},
+ skycourt:{name:"黒天の聖院",art:29,desc:"境界院の中枢。閉じ込められた星の光が壁を走る。",nodes:[["聖院の守衛","fight","skycourt"],["境界院の真実","event","courtArchive"],["天輪の封印","event","courtTrial"],["院長の間","event","courtBoss"],["天輪回廊へ","travel","skybridge"],["星待ちの陣地へ","travel","starcamp"]]},
+ starcamp:{name:"星待ちの陣地",art:30,desc:"最後の夜、各地から集まった人たちが互いに火を分け合う。",nodes:[["仲間たちの誓い","event","dawnCouncil"],["遠い鐘の音","event","campVoices"],["道具・武具店","shop"],["宿屋","inn"],["星骸原へ","travel","starfield"],["黒天の聖院へ","travel","skycourt"]]},
+ starfield:{name:"星骸原",art:31,desc:"空を渡る結晶の道。世界が再び朝を迎えるかは、ここからの歩みにかかる。",nodes:[["星骸の魔物","fight","starfield"],["星鹿の祠","event","dawnPact"],["星骸の宝箱","chest","dawnChest"],["星待ちの陣地へ","travel","starcamp"],["黎明の玉座へ","travel","dawnthrone"]]},
+ dawnthrone:{name:"黎明の玉座",art:32,desc:"夜と朝が出会う場所。命を守るための最後の誓いが試される。",nodes:[["門の守衛","fight","dawnthrone"],["最初の鐘の記憶","event","dawnArchive"],["最後の誓い","event","dawnTrial"],["暁門の祭壇","event","dawnBoss"],["星骸原へ","travel","starfield"]]}
+});
+DB.zones.riftgate.nodes.push(["天穹の聖域へ","travel","skyhaven"]);
+Object.assign(DB.encounters,{
+ skybridge:[["skyguard","basaltlion"],["skyguard","skyguard","basaltlion"]],skycourt:[["basaltlion","skyguard"],["basaltlion","skyguard","basaltlion"]],courtboss:[["chancellor"]],
+ starfield:[["astralshard","heavenward"],["astralshard","astralshard","heavenward"]],dawnthrone:[["heavenward","astralshard"],["heavenward","astralshard","heavenward"]],dawnboss:[["dawnsovereign"]]
+});
+Object.assign(DB.events,{
+ ariaJoin:[
+ ["アリア","その鐘は、地上から聞こえてくるの。封鐘が沈黙する前、私はこの音で朝を知っていた。"],
+ ["アレン","君は境界院の人なのか？"],
+ ["アリア","暁紡士、アリア。母は最初の誓約を研究していた。院長は世界を守るためだと言って、彼女の研究を奪った。"],
+ ["ヴェル","オルディスは、何を守ろうとしていた？"],
+ ["アリア","滅びを避けることだけ。人々が生きて変わることまで、危険だと考えてしまった。私も、もう逃げない。皆さんと一緒に、最後の扉を開きたい。"]
+ ],
+ havenVoices:[
+ ["避難所の老人","地上から届いた鐘の音を聞いたとき、久しぶりに朝を思い出した。"],
+ ["アリア","聖院の結界は、天輪の光を正しく並べれば開く。あの人は私たちを閉じ込めた。でも、知識まで奪えなかった。"],
+ ["イリス","記録を読み、道を開こう。ここに暮らす人も、私たちと同じ命なのだから。"]
+ ],
+ phoenixPact:[
+ ["暁星の不死鳥","火は世界を焼き尽くすだけのものではない。何度消えても、灯し直すことができる。"],
+ ["アリア","私は、母が帰る日を待っていた。でも今は、帰れない人たちの願いも受け継いで生きていきたい。"],
+ ["暁星の不死鳥","ならば我が翼を貸そう。次の朝は、過ぎた夜を忘れるためにあるのではない。"]
+ ],
+ courtArchive:[
+ ["境界院の記録","災厄が到来した時、守護竜アウロンに世界の時を閉じる命を与えた。封鎖を永続させれば、命の変化もまた止まる。"],
+ ["イリス","院長は人々が傷つく未来そのものを消そうとした。でもそれは、誰も新しい朝を迎えられない世界。"],
+ ["アリア","母の残した解放符号よ。『鐘、星、朝』の順に天輪を開くの。"],
+ ["アレン","世界を守るために世界を止めるなんて、誓約ではない。自分たちの手で未来を選ぼう。"]
+ ],
+ courtTrial:[["天輪","記憶に刻まれた順序を示せ。"]],
+ courtBoss:[
+ ["オルディス","私は見たのだ。災厄の後、鐘を鳴らす者さえいなくなった世界を。もう、誰も失いたくなかった。"],
+ ["アリア","母もあなたと同じ願いだった。だけど、恐れから命を閉じ込めることは選ばなかった。"],
+ ["オルディス","自由の先に滅びがあるなら、自由など必要ない。"],
+ ["アレン","誓いとは、未来を奪うための鎖ではない。明日を生きる誰かのための約束だ。"]
+ ],
+ ending9:[
+ ["オルディス","私が……止めようとした最後の鐘を、お前たちは鳴らしたのか。"],
+ ["アリア","地上では、皆が朝を待っています。あなたの記録も、間違いも、私たちが伝えます。"],
+ ["オルディス","アウロンは私の命令を永遠に守り続ける。命令の解除には、世界の守護霊を結ぶ新たな誓約が必要だ。"],
+ ["ヴェル","命令に従っただけの竜を、敵として終わらせるわけにはいかない。"],
+ ["アレン","全員で進もう。最後の扉で、もう一度誓いを結ぶ。"]
+ ],
+ dawnCouncil:[
+ ["アレン","最初は一人で歩き出した。今は、ここにいる全員の顔が浮かぶ。"],
+ ["ルシア","王冠を守るのではなく、誰もが帰れる国を。"],
+ ["ノア","海にも、旅人が帰る港を。"],
+ ["イリス","真実が、誰にでも届く世界を。"],
+ ["ヴェル","影の中にいる者にも、名前と未来を。"],
+ ["アリア","そして、誰もが自分の朝を選べるように。"]
+ ],
+ campVoices:[
+ ["リゼ","リンデの鐘ね。ここまで届いたんだ。"],
+ ["ガルド","あの時は、まだ何のために盾を持つのか分からなかった。今なら分かる。"],
+ ["ロウ","帰る場所があるから、遠くまで来られたんだな。"],
+ ["ミラ","行こう。これ以上、明日を待たせられない。"]
+ ],
+ dawnPact:[
+ ["黎明の星鹿","命の時間を閉ざす者を、力だけで打ち破るか。"],
+ ["アリア","いいえ。静止した時間を、再び歩き出せる道にする。"],
+ ["黎明の星鹿","それこそ、最初の誓約。汝らとともに、世界に朝を返そう。"]
+ ],
+ dawnArchive:[
+ ["古い鐘の記憶","鐘は命を守るため、星は道を見失わぬため、朝は新しい選択のため。"],
+ ["アリア","最後の誓約には、何を守るのか答える必要がある。命令ではなく、皆の未来。"],
+ ["アレン","守護霊の声も、仲間の声も、すべて聞こえる。ここまでの旅は無駄じゃなかった。"]
+ ],
+ dawnTrial:[["暁門","最後の誓いを示せ。"]],
+ dawnBoss:[
+ ["アウロン","閉界命令を確認。時間を閉鎖し、世界を保存する。"],
+ ["アリア","守護竜よ。あなたが守るべきものは、止まった世界ではない。"],
+ ["ミラ","星の光が暴走している。力を弱めて、新しい誓約を届けよう。"],
+ ["アレン","私たちの意志は一つだ。夜を終わらせ、朝を迎える。"]
+ ],
+ ending10:[
+ ["アウロン","旧命令、解除。新たな誓約を確認。世界の時を……解放する。"],
+ ["アリア","母さん。鐘が鳴ったよ。私たちが、朝を取り戻した。"],
+ ["イリス","境界が閉じるのではなく、繋がっていく。世界は、もう一度歩き出す。"],
+ ["アレン","帰ろう。今度は命令のためではなく、待っている人たちのもとへ。"],
+ ["— 数か月後、リンデ —","朝の鐘が鳴る。広場には旅人の笑い声が戻り、街道には新しい花が咲いた。"],
+ ["国王ヴァレイン","民の前で真実を語ろう。誤った判断の責任は王である私にある。評議会の調査を公開し、二度と契約を奪わせない。"],
+ ["ガルド","騎士団は民を守るために生まれ変わる。"],
+ ["ロウ","森の道も戻った。子どもたちに、弓だけでなく森のことを教えるよ。"],
+ ["セナ","水の契約は、今度は皆で守る。"],
+ ["カイル","宿場で待つ人たちに、ようやく無事だと伝えられる。今度は誰も置き去りにしない旅をしよう。"],
+ ["エルナ","父さんと見た風の道を、迷う旅人にも伝えていく。"],
+ ["ディオン","機械は命を止めるためじゃない。命を支えるために使う。"],
+ ["ナディア","砂の地にも、希望の光が届くように。"],
+ ["ルシア","王都の門は、もう誰かを閉じ込めるためには使わない。"],
+ ["ノア","海の向こうにも、同じ朝がある。"],
+ ["イリス","書庫には、私たちの誓いを記しておくわ。"],
+ ["ヴェル","もう影を恐れなくていい。夜の道も、誰かを守れる。"],
+ ["ミラ","新しい魔法は、誰かの明日を照らすために。"],
+ ["リゼ","アレン。これからは、どこへ行く？"],
+ ["アレン","まだ知らない街道へ。朝が来る限り、旅は続く。"],
+ ["アリア","私たちの誓いが、これから生まれる誰かの道になりますように。"],
+ ["語り手","こうして世界は朝を取り戻した。鐘の音は、守られた命の数だけ、遠くへ響いていく。"]
+ ]
+});
+Object.assign(DB.trials,{
+ courtTrial:{name:"天輪の封印",prompt:"記録に残された解放符号は？",options:["星 → 朝 → 鐘","鐘 → 星 → 朝","朝 → 鐘 → 星"],answer:1,success:"天輪の封印が解けた。院長の間への道が開く。"},
+ dawnTrial:{name:"最後の誓い",prompt:"最後の誓約は何を守るために結ぶ？",options:["皆が自分の未来を選ぶこと","世界の時を永遠に止めること","一人の命令に従うこと"],answer:0,success:"すべての守護霊の声が響いた。暁門が開く。"}
+});
+DB.laterChapters.find(c=>c.n===8).next="天穹の聖域へ向かおう。";
+DB.laterChapters.push(
+ {n:9,title:"第9章　閉ざされた朝",unlock:"ending8Seen",complete:"chapter9Complete",ending:"ending9",endingSeen:"ending9Seen",entry:"skyhaven",hub:"skyhaven",field:"skybridge",dungeon:"skycourt",bossEvent:"courtBoss",bossBattle:"courtboss",bossTitle:"境界院長撃破！",joins:{ariaJoin:"aria"},hubEvent:"havenVoices",fieldWins:"skybridgeWins",dungeonWins:"skycourtWins",fieldNeed:2,dungeonNeed:2,pact:"phoenixPact",pactSkill:"dawnphoenix",archive:"courtArchive",trial:"courtTrial",next:"星待ちの陣地へ向かおう。"},
+ {n:10,title:"最終章　黎明の誓約",unlock:"ending9Seen",complete:"chapter10Complete",ending:"ending10",endingSeen:"ending10Seen",entry:"starcamp",hub:"starcamp",field:"starfield",dungeon:"dawnthrone",bossEvent:"dawnBoss",bossBattle:"dawnboss",bossTitle:"閉界の竜皇撃破！",joins:{},preEvent:"dawnCouncil",hubEvent:"campVoices",fieldWins:"starfieldWins",dungeonWins:"dawnthroneWins",fieldNeed:2,dungeonNeed:2,pact:"dawnPact",pactSkill:"dawnstag",archive:"dawnArchive",trial:"dawnTrial",next:"本編クリア。世界を自由に旅できます。",final:true}
+);

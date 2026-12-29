@@ -1,0 +1,141 @@
+// 第3・4章の追加データ。既存の第1・2章の人物・戦闘数値は変更しない。
+Object.assign(DB.heroes,{
+ elna:{name:"エルナ",job:"風渡士",row:"後衛",hp:115,mp:44,atk:29,def:9,mag:21,spd:19,art:15,joinLevel:10,skills:["windarrow","gale","windmend"],branches:[
+ ["天翔弓士","空裂の一矢",16,3,3,{kind:"hit",power:2.8,cost:10,element:"風"}],
+ ["風紡師","旋風結界",0,10,13,{kind:"barrier",power:1,cost:10}],
+ ["鷹契士","風鷹の牙",7,5,15,{kind:"allmagic",power:2.15,cost:13,element:"風"}]]},
+ dion:{name:"ディオン",job:"機巧士",row:"前衛",hp:170,mp:42,atk:32,def:15,mag:15,spd:10,art:16,joinLevel:10,skills:["boltgear","impact","repair"],branches:[
+ ["雷機砲士","轟雷砲",18,3,4,{kind:"hit",power:2.8,cost:11,element:"雷"}],
+ ["鉄機衛士","鋼鉄防陣",5,18,0,{kind:"barrier",power:1,cost:9}],
+ ["錬装技師","磁流爆砕",9,8,12,{kind:"allmagic",power:2.2,cost:12,element:"雷"}]]},
+ nadia:{name:"ナディア",job:"陽祷師",row:"後衛",hp:110,mp:72,atk:12,def:10,mag:35,spd:13,art:17,joinLevel:14,skills:["sunray","sunheal","sunward"],branches:[
+ ["日輪導師","暁光の祈り",0,8,17,{kind:"heal",power:3.7,cost:13}],
+ ["陽炎術師","日輪の裁き",4,4,19,{kind:"allmagic",power:2.6,cost:15,element:"光"}],
+ ["光獅契士","獅子の誓い",5,10,14,{kind:"magic",power:3.2,cost:12,element:"火"}]]}
+});
+Object.assign(DB.skills,{
+ windarrow:{name:"風切り矢",kind:"hit",power:1.9,cost:5,element:"風"},
+ gale:{name:"風刃の舞",kind:"all",power:1.45,cost:8,element:"風"},
+ windmend:{name:"風の手当て",kind:"heal",power:1.4,cost:6},
+ boltgear:{name:"雷機撃",kind:"hit",power:1.85,cost:5,element:"雷"},
+ impact:{name:"機巧衝撃",kind:"hit",power:1.7,cost:8,status:"stun"},
+ repair:{name:"応急修復",kind:"heal",power:1.6,cost:6},
+ sunray:{name:"陽光弾",kind:"magic",power:2,cost:5,element:"光"},
+ sunheal:{name:"陽の祝福",kind:"heal",power:2.45,cost:8},
+ sunward:{name:"光の護り",kind:"barrier",power:1,cost:11},
+ stormeagle:{name:"天風の大鷹",kind:"summon",power:2.8,cost:20,element:"風",summonArt:18},
+ sunlion:{name:"陽炎の獅子",kind:"summon",power:3.1,cost:23,element:"火",summonArt:25},
+ spearwind:{name:"疾空連矢",kind:"all",power:1.9,cost:11,element:"風"},
+ overgear:{name:"雷鳴連撃",kind:"hit",power:2.25,cost:9,element:"雷"},
+ noonbeam:{name:"白昼の閃光",kind:"magic",power:2.7,cost:10,element:"光"}
+});
+DB.heroes.elna.learn={12:["spearwind"]};DB.heroes.dion.learn={12:["overgear"]};DB.heroes.nadia.learn={16:["noonbeam"]};
+DB.heroes.elna.summons={eaglePact:"stormeagle"};DB.heroes.nadia.summons={lionPact:"sunlion"};
+Object.assign(DB.enemies,{
+ frostfang:{name:"雪牙獣",hp:960,atk:54,def:18,spd:20,art:19,xp:130,gold:80,weak:"火",status:"slow"},
+ gearwisp:{name:"機晶兵",hp:1120,atk:58,def:24,spd:15,art:20,xp:145,gold:95,weak:"雷"},
+ skywarden:{name:"天儀の守護者",hp:5600,atk:104,chargePower:2,def:27,spd:18,art:21,xp:760,gold:500,weak:"雷",boss:true,status:"slow",chargeName:"天盤崩落",chargeEvery:3},
+ sandshell:{name:"砂晶蠍",hp:1440,atk:73,def:28,spd:19,art:22,xp:185,gold:120,weak:"水",status:"poison"},
+ sandwraith:{name:"砂嵐の幻影",hp:1360,atk:72,def:23,spd:23,art:23,xp:180,gold:110,weak:"風",status:"slow"},
+ sunorb:{name:"陽晶霊",hp:1240,atk:70,def:22,spd:21,art:26,xp:175,gold:105,weak:"氷"},
+ sunwarden:{name:"日輪の審判者",hp:7400,atk:120,chargePower:2.1,def:32,spd:20,art:24,xp:1050,gold:720,weak:"水",phaseWeak:"氷",boss:true,status:"poison",chargeName:"黒陽の裁き",chargeEvery:3}
+});
+Object.assign(DB.items,{
+ skyblade:{name:"天晶の武具",price:420,slot:"weapon",atk:25,mag:22,desc:"攻撃+25 魔力+22"},
+ skycoat:{name:"風紋の鎧",price:350,slot:"armor",def:16,desc:"防御+16"},
+ starpendant:{name:"天儀の護符",price:280,slot:"accessory",def:7,mag:8,desc:"防御+7 魔力+8"},
+ sunblade:{name:"日輪の武具",price:620,slot:"weapon",atk:36,mag:32,desc:"攻撃+36 魔力+32"},
+ suncoat:{name:"陽晶の法衣",price:520,slot:"armor",def:23,desc:"防御+23"},
+ sunpendant:{name:"陽の護符",price:390,slot:"accessory",def:12,mag:10,desc:"防御+12 魔力+10"}
+});
+Object.assign(DB.zones,{
+ ridgecamp:{name:"白嶺の集落",art:9,desc:"雪をいただく山脈の麓。王国の荷馬車が東の道を塞いでいる。",nodes:[["風渡士の見張り台","event","elnaJoin"],["機巧工房","event","dionJoin"],["道具・武具店","shop"],["宿屋","inn"],["白嶺峠へ","travel","ridge"],["水脈の神殿へ","travel","aqueduct"]]},
+ ridge:{name:"白嶺峠",art:10,desc:"吹雪の向こうに、星を測る古代の塔がそびえている。",nodes:[["雪道の魔物","fight","ridge"],["天風の祠","event","eaglePact"],["山小屋の宝箱","chest","ridgeChest"],["集落へ","travel","ridgecamp"],["天儀の城塞へ","travel","observatory"]]},
+ observatory:{name:"天儀の城塞",art:11,desc:"王国が密かに掘り起こした第三の契約の遺跡。",nodes:[["城塞の魔物","fight","observatory"],["星図の間","event","skyArchive"],["天儀の祭壇","event","skyBoss"],["白嶺峠へ","travel","ridge"],["砂漠の街へ","travel","oasis"]]},
+ oasis:{name:"砂都サフラ",art:12,desc:"砂漠に残る自由都市。王国から逃れた人々を受け入れている。",nodes:[["陽祷師の礼拝堂","event","nadiaJoin"],["避難民の広場","event","refugees"],["道具・武具店","shop"],["宿屋","inn"],["赤砂峡谷へ","travel","canyon"],["天儀の城塞へ","travel","observatory"]]},
+ canyon:{name:"赤砂峡谷",art:13,desc:"かつて隊商が行き交った道。黒い太陽の影が砂を染めている。",nodes:[["峡谷の魔物","fight","canyon"],["陽獅子の祠","event","lionPact"],["隊商の宝箱","chest","canyonChest"],["砂都へ","travel","oasis"],["日輪の聖堂へ","travel","suntemple"]]},
+ suntemple:{name:"日輪の聖堂",art:14,desc:"砂漠の地下に眠る第四の契約。光の中に長い影が伸びる。",nodes:[["聖堂の魔物","fight","suntemple"],["黒陽の記録","event","sunArchive"],["日輪の祭壇","event","sunBoss"],["赤砂峡谷へ","travel","canyon"]]}
+});
+DB.zones.aqueduct.nodes.push(["東の山脈へ","travel","ridgecamp"]);
+Object.assign(DB.encounters,{
+ ridge:[["frostfang","frostfang"],["gearwisp","frostfang"],["gearwisp","gearwisp","frostfang"]],
+ observatory:[["gearwisp","gearwisp"],["frostfang","gearwisp","gearwisp"]],
+ skyboss:[["skywarden"]],
+ canyon:[["sandshell","sandwraith"],["sandshell","sandshell"],["sandwraith","sandwraith","sandshell"]],
+ suntemple:[["sunorb","sandwraith"],["sunorb","sandshell","sandwraith"]],
+ sunboss:[["sunwarden"]]
+});
+Object.assign(DB.events,{
+ elnaJoin:[
+ ["エルナ","止まって。ここから先は王国の監視地域よ。あなたたちも荷車の護衛なの？"],
+ ["アレン","違う。鐘と水脈の契約を調べている。第三の契約がこの山にあると知った。"],
+ ["エルナ","だったら話が合うわ。村の井戸が凍り、吹雪も止まらない。父は荷車に連れていかれたまま帰らないの。"],
+ ["リゼ","契約が壊されている影響かもしれない。私たちは力になりたい。"],
+ ["エルナ","山の道は私が知っている。見失った人たちを探すために、私も一緒に行く。"]],
+ dionJoin:[
+ ["ディオン","王国の機巧兵を作ったのは俺だ。村の者を守る機械にするはずだった。"],
+ ["ガルド","今は村人を追い立てる兵器になっている。命令したのは誰だ。"],
+ ["ディオン","王城の評議会から図面が来た。国王の印もあった。だが俺の設計には、人を襲う仕組みなんてなかった。"],
+ ["アレン","真相を確かめる。お前の腕を借りたい。罪を消すためじゃなく、これから誰かを守るために。"],
+ ["ディオン","……それなら、この槌を預けよう。城塞の仕掛けは俺が開ける。"]],
+ eaglePact:[
+ ["天風の大鷹","風は誰のものでもない。高みへ昇り、地上の声を忘れる者は、いずれ落ちる。"],
+ ["エルナ","私は風を支配したいんじゃない。帰る場所を奪われた人たちに、もう一度道を見せたい。"],
+ ["天風の大鷹","ならば翼を授けよう。嵐の中でも迷わぬように。"]],
+ skyArchive:[
+ ["ディオン","ここだ。機巧兵の動力は星を測る装置から分け取られていた。装置を止めるだけじゃ、村の風は戻らない。"],
+ ["ミラ","記録がある。四つの契約は世界の境界を支えている。鐘は音、水は流れ、風は道、光は命を守る。"],
+ ["アレン","誰かがその力を一つに集めようとしている。"],
+ ["ガルド","この印、国王のものではない。評議会が王の名で出した命令だ。"],
+ ["リゼ","それでも陛下が何も知らないとは言い切れない。まずは第三の契約を取り戻そう。"]],
+ skyBoss:[
+ ["天儀の守護者","境界を破る装置を検知。すべての侵入者を排除する。"],
+ ["ディオン","あの装置が守護者を狂わせている！ 中心から電流が流れているぞ。"],
+ ["アレン","契約を取り戻す。守護者そのものを壊さず、呪縛を断つんだ。"]],
+ ending3:[
+ ["天風の大鷹","風は再び道を開く。だが、最後の光が沈めば、夜明けは来ない。"],
+ ["エルナ","吹雪が止んだ。父さんの手紙も見つかった……南の砂都へ避難したって。生きていたのね。"],
+ ["ディオン","機巧兵の記録から、評議会が砂都の地下神殿を狙っていると分かった。"],
+ ["アレン","次は砂都サフラだ。王の名を使って世界を壊す者を止める。"]],
+ nadiaJoin:[
+ ["ナディア","礼拝堂には寝床が足りない。傷を負った子もいる。旅人なら、助けてくれませんか。"],
+ ["リゼ","もちろんです。私にも治癒の術があります。"],
+ ["ナディア","ありがとう。光の契約が揺らいでから、昼なのに寒い日がある。誰かが地下聖堂から光を吸い取っているの。"],
+ ["アレン","それが第四の契約だ。私たちは取り戻すために来た。"],
+ ["ナディア","私は聖堂を守る家に生まれた。人々が帰れる場所を守りたい。どうか、私も連れていって。"]],
+ refugees:[
+ ["避難民","王国の兵に家を焼かれた。でも兵士の中には、私たちを逃がしてくれた人もいる。"],
+ ["エルナ","……父さん！"],
+ ["エルナの父","エルナ、無事だったか。本当に……よかった。連れていかれた仲間もここにいる。"],
+ ["ガルド","王国のすべてが敵ではない。命令に逆らって人を助ける者もいるのだ。"],
+ ["アレン","なら、私たちが守るのは国の名じゃない。暮らす人々だ。"],
+ ["ナディア","陽獅子の祠へ行きましょう。聖堂の扉を開く鍵がある。"]],
+ lionPact:[
+ ["陽炎の獅子","光は命を育む。だが、光が強すぎれば草木は焼け、弱い者は影に隠れる。"],
+ ["ナディア","私が欲しいのは誰より強い光じゃない。怖くて歩けない人の足元を照らす灯です。"],
+ ["陽炎の獅子","ならば我が炎を灯として授ける。闇を燃やし尽くすためではなく、朝を迎えるために使え。"]],
+ sunArchive:[
+ ["ミラ","黒陽の記録……四つの契約を集めれば、国土の外にある災いを封じる大きな結界が作れる。"],
+ ["リゼ","だから、誰かが契約を壊してまで力を集めたの？"],
+ ["ガルド","ここに陛下の書状がある。王は結界の計画を止めようとした。だが評議会は、犠牲を受け入れるべきだと反対している。"],
+ ["ディオン","契約は土地と人の命につながっている。全部奪えば、守るはずの人々が先に倒れる。"],
+ ["アレン","別の方法を探す。それが見つかるまで、誰にも勝手に犠牲を決めさせない。"]],
+ sunBoss:[
+ ["日輪の審判者","第四の契約を譲渡するため、生命の供物を要求する。"],
+ ["ナディア","違う！ 契約は生きる人を守るためのもの。あなたの命令が書き換えられているわ。"],
+ ["アレン","ここで終わらせる。黒い太陽の力を断ち切るぞ。"]],
+ ending4:[
+ ["陽炎の獅子","光は戻った。四つの契約は、それぞれの土地で再び響き合う。"],
+ ["ナディア","砂都に朝日が戻った……みんな、見て。夜が明けるよ。"],
+ ["ガルド","伝令が来た。国王が幽閉された。評議会が王国を掌握し、帝都から軍を動かしているという。"],
+ ["アレン","王を救うだけでは終わらない。契約を奪わずに災いを退ける道を見つけよう。"],
+ ["リゼ","それが、私たち自身の誓いになるのね。"],
+ ["アレン","ああ。次は王都へ。自分の目で、王国の真実を確かめる。"]]
+});
+// Data-driven chapter progression. Future chapters add descriptors instead of branches in engine.
+DB.laterChapters=[
+ {n:3,title:"第3章　天風の誓い",unlock:"ending2Seen",complete:"chapter3Complete",ending:"ending3",endingSeen:"ending3Seen",entry:"ridgecamp",hub:"ridgecamp",field:"ridge",dungeon:"observatory",bossEvent:"skyBoss",bossBattle:"skyboss",bossTitle:"天儀の守護者撃破！",joins:{elnaJoin:"elna",dionJoin:"dion"},fieldWins:"ridgeWins",dungeonWins:"observatoryWins",fieldNeed:2,dungeonNeed:2,pact:"eaglePact",pactSkill:"stormeagle",archive:"skyArchive",next:"砂都サフラへ向かおう。"},
+ {n:4,title:"第4章　黒陽と夜明け",unlock:"ending3Seen",complete:"chapter4Complete",ending:"ending4",endingSeen:"ending4Seen",entry:"oasis",hub:"oasis",field:"canyon",dungeon:"suntemple",bossEvent:"sunBoss",bossBattle:"sunboss",bossTitle:"日輪の審判者撃破！",joins:{nadiaJoin:"nadia"},hubEvent:"refugees",fieldWins:"canyonWins",dungeonWins:"suntempleWins",fieldNeed:2,dungeonNeed:2,pact:"lionPact",pactSkill:"sunlion",archive:"sunArchive",next:"王都への道へ（第5章は今後追加）。"}
+];
+for(const k of ["skyblade","skycoat","starpendant"])DB.items[k].chapter=3;
+for(const k of ["sunblade","suncoat","sunpendant"])DB.items[k].chapter=4;
